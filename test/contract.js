@@ -8,7 +8,6 @@ import { mkdtempSync, existsSync } from 'bare-fs'
 import { join } from 'bare-path'
 import { tmpdir } from 'bare-os'
 import { openRepo, pinned, writer } from '../index.js'
-import { query } from 'mycelium-xpath'
 import { sameName } from 'mycelium-uri'
 
 // A command run to its end (Bare's bare-subprocess has no execFileSync): its
@@ -46,7 +45,7 @@ export function contract (name, makeBackend) {
     t.alike(await repo.select('/main/nope'), [])
   })
 
-  test(`${name}: the tree itself, for a query: a node, its children, a file's content`, async (t) => {
+  test(`${name}: the tree itself: a node, its children, a file's content`, async (t) => {
     const main = await repo.node('/main')
     t.is(main.type, 'tree', 'the one node at a plain path')
     t.alike([await repo.node('/main/nope'), await repo.node('/nobranch'), await repo.node('/main/*')], [null, null, null], 'nothing there, or not one: null')
@@ -55,10 +54,6 @@ export function contract (name, makeBackend) {
     t.alike([await repo.children(readme), (await repo.bytes(readme)).toString()], [null, 'hello'], 'a file: no children, its content')
     await t.exception(async () => repo.bytes(main), /not a file/)
     t.alike((await repo.children(await repo.node('/pending'))).map(([n, c]) => [n, c.type]), [['default', 'tree']], 'above the branches too')
-    // a query over it (mycelium-xpath): a file's document its text
-    const tree = { children: repo.children, document: async n => (n.type === 'blob' ? (await repo.bytes(n)).toString() : null) }
-    t.alike((await query(tree, main, "*[a='A']/b")).found.map(f => f.path), ['/docs/b'], 'a filter on a file\'s content, then on')
-    t.alike((await query(tree, await repo.node('/'), "*/*[.='hello']")).found.map(f => f.path), ['/main/readme'], 'from the root, across branches')
   })
 
   test(`${name}: find: a file that may not be there`, async (t) => {
@@ -77,6 +72,14 @@ export function contract (name, makeBackend) {
     t.is((await repo.read('/main/readme.md', sameName)).toString(), 'convention')
     await t.exception(repo.read('/main/docs'), /not a file/)
     await t.exception(repo.read('/main/nope'), /not a file/)
+  })
+
+  test(`${name}: select: exact by default, by a match given; the root; nothing below a file`, async (t) => {
+    t.alike(await repo.select('/main/readme.md'), [], 'a name in another case: nothing')
+    t.alike(paths(await repo.select('/main/readme.md', sameName)), ['/main/README.md'], 'with sameName: the stored name')
+    t.alike(await repo.select('/'), [['/', { type: 'branches', prefix: '' }]], 'the root alone')
+    t.alike(await repo.node('/'), { type: 'branches', prefix: '' }, 'the root, as a node')
+    t.alike([await repo.select('/main/readme/x'), await repo.select('/main/readme/*')], [[], []], 'a step or * below a file: nothing')
   })
 
   test(`${name}: pinned: a repository at a recorded state`, async (t) => {
