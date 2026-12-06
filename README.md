@@ -69,10 +69,11 @@ stored names, valid when they come in.
   never squashed into each other.
 - `createLayer(name, message, { author, time })`: a new layer, an orphan
   branch whose first commit has an empty tree. Its first segment must be a
-  layer's: `main`, `packages`, `runtime`, `info`, `protocols`, `links`
-  and `avro` (each on its own), `request`, `haicc` (the management
-  plane's: `haicc/inbox`, `haicc/outbox`), `xpath`, `pending`, `overlay`,
-  `data` or `capability` (with more segments after it). `execute` and `publish` branches are derived, not layers.
+  layer's: `main`, `packages`, `info`, `protocols`, `links` and `avro`
+  (each on its own), `request`, `haicc` (the management plane's:
+  `haicc/inbox`, `haicc/outbox`), `runtime` (the runtime plane's:
+  `runtime/inbox`, `runtime/done`), `xpath`, `pending`, `overlay`, `data`
+  or `capability` (with more segments after it). `execute` and `publish` branches are derived, not layers.
 - `advance(name, commit)`: a branch set to a commit whose objects are
   here, forward only. An existing branch moves only to a commit that holds
   its current one in its history; a new one must start with a reserved

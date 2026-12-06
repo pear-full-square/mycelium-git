@@ -30,6 +30,7 @@ Shared by the tests, not a test itself. The contract suite: the same tests, run 
 - merge: fast-forward only when asked
 - merge: disjoint layers are never merged
 - createLayer: orphans under layer segments, leaves only
+- createLayer: the runtime plane's layers, runtime/inbox and runtime/done; runtime alone refused
 - createExecution and deleteBranch: only once merged
 - a deleted branch takes the folders it leaves empty
 - commitTree: a checkpoint replacing the whole tree

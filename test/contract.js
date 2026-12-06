@@ -204,6 +204,19 @@ export function contract (name, makeBackend) {
     await t.exception(w.createLayer('other/x', 'x', { author, time }), /not a layer/)
   })
 
+  test(`${name}: createLayer: the runtime plane's layers, runtime/inbox and runtime/done; runtime alone refused`, async (t) => {
+    await t.exception(w.createLayer('runtime', 'x', { author, time }), /not a layer: runtime/, 'runtime: a plane, its layers below it')
+    for (const l of ['runtime/inbox', 'runtime/done']) {
+      const oid = await w.createLayer(l, `Create ${l}`, { author, time })
+      t.alike((await wb.readCommit(oid)).parents, [], `${l}: a layer, an orphan`)
+    }
+    const c = await w.change('runtime/done')
+    await c.put('/17953/179531/1795312345678.json', '{}\n')
+    await c.commit('A record', { author, time })
+    t.is(await text('/runtime/done/17953/179531/1795312345678.json'), '{}\n', 'written as a layer: read by its path')
+    t.alike(paths(await wrepo.select('/runtime/*')), ['/runtime/done', '/runtime/inbox'], 'above them, the plane\'s name segment')
+  })
+
   test(`${name}: createExecution and deleteBranch: only once merged`, async (t) => {
     const c = await w.change('data/sets')
     await c.put('/a.md', 'a')
