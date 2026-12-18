@@ -7,8 +7,8 @@ import test, { hook } from 'brittle'
 import { spawnSync } from 'bare-subprocess'
 import { writeFileSync } from 'bare-fs'
 import { join } from 'bare-path'
-import { fixture, scratch, removeScratch } from './contract.js'
-import { nativeBackend, isogitBackend, p2pgitBackend, writeBundle, readBundle, openRepo } from '../index.js'
+import { fixture, scratch, removeScratch } from '../contract.js'
+import { nativeBackend, isogitBackend, p2pgitBackend, writeBundle, readBundle, openRepo } from '../../index.js'
 
 // A command run to its end (Bare's bare-subprocess has no execFileSync): its
 // output; a failure throws, with what it said.

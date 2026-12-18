@@ -1,6 +1,6 @@
 import { hook } from 'brittle'
-import { contract, removeScratch } from './contract.js'
-import { nativeBackend } from '../index.js'
+import { contract, removeScratch } from '../contract.js'
+import { nativeBackend } from '../../index.js'
 
 contract('native', nativeBackend)
 

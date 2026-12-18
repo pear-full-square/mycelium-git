@@ -2,7 +2,7 @@ import test, { hook } from 'brittle'
 import fs, { mkdtempSync, rmSync, mkdirSync } from 'bare-fs'
 import { join } from 'bare-path'
 import { tmpdir } from 'bare-os'
-import { p2pgitBackend, mixedBackend, isLocal, writer, openRepo } from '../index.js'
+import { p2pgitBackend, mixedBackend, isLocal, writer, openRepo } from '../../index.js'
 
 const author = { name: 'test', email: 'test@localhost' }
 async function store (dir) {
@@ -53,8 +53,8 @@ test('mixed: each branch in its store; an atomic branch complete in its own stor
 
 // The backend contract, on a mixed backend: the fixture split by layer (its
 // execute/main on disk, the rest atomic).
-import { contract, scratch, removeScratch } from './contract.js'
-import { transfer } from '../index.js'
+import { contract, scratch, removeScratch } from '../contract.js'
+import { transfer } from '../../index.js'
 contract('mixed', async gitdir => {
   const atomic = p2pgitBackend(gitdir, { fs })
   const local = await store(scratch('mixed-local-'))

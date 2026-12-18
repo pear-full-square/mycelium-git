@@ -1,6 +1,6 @@
 import { hook } from 'brittle'
-import { contract, removeScratch } from './contract.js'
-import { isogitBackend } from '../index.js'
+import { contract, removeScratch } from '../contract.js'
+import { isogitBackend } from '../../index.js'
 
 contract('isomorphic-git', isogitBackend)
 

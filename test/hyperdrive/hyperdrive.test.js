@@ -10,8 +10,8 @@ import { join } from 'bare-path'
 import Corestore from 'corestore'
 import Hyperdrive from 'hyperdrive'
 import { createFs } from 'p2p-git/hyperdrive-fs'
-import { contract, scratch, removeScratch } from './contract.js'
-import { nativeBackend, p2pgitBackend, transfer } from '../index.js'
+import { contract, scratch, removeScratch } from '../contract.js'
+import { nativeBackend, p2pgitBackend, transfer } from '../../index.js'
 
 const open = []
 

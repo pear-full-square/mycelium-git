@@ -2,8 +2,8 @@
 // a repository written by one is the same repository for the other.
 
 import test, { hook } from 'brittle'
-import { fixture, removeScratch } from './contract.js'
-import { isogitBackend, nativeBackend, p2pgitBackend, transfer, writer, openRepo } from '../index.js'
+import { fixture, removeScratch } from '../contract.js'
+import { isogitBackend, nativeBackend, p2pgitBackend, transfer, writer, openRepo } from '../../index.js'
 
 const author = { name: 'a', email: 'a@b' }
 const time = '2026-01-02T00:00:00Z'
